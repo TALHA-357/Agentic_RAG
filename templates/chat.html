@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="flex h-screen overflow-hidden">
+    <!-- SIDEBAR -->
+    <div class="w-80 bg-zinc-900 border-r border-zinc-800 flex flex-col">
+        <!-- Logo Header -->
+        <div class="px-6 py-8 border-b border-zinc-800 flex items-center gap-3">
+            <div class="w-9 h-9 bg-gradient-to-br from-blue-500 to-violet-500 rounded-2xl flex items-center justify-center text-white text-3xl font-bold logo-font shadow-inner">R</div>
+            <div>
+                <h1 class="text-3xl font-semibold tracking-tighter logo-font text-white">RAG</h1>
+                <p class="text-[10px] text-zinc-500 -mt-1">SaaS</p>
+            </div>
+        </div>
+
+        <!-- Upload Zone -->
+        <div class="p-6">
+            <label class="block cursor-pointer group">
+                <input type="file" id="fileInput" class="hidden" accept=".pdf,.docx,.txt,.csv,.xlsx,.html,.md,.json">
+                <div class="border-2 border-dashed border-zinc-700 group-hover:border-blue-500 transition-all rounded-3xl py-10 flex flex-col items-center justify-center bg-zinc-950">
+                    <div class="w-12 h-12 bg-blue-500/10 rounded-2xl flex items-center justify-center mb-4 text-blue-400 text-4xl transition group-hover:scale-110">+</div>
+                    <p class="font-medium text-blue-400">Upload documents</p>
+                    <p class="text-xs text-zinc-500 mt-1">PDF • DOCX • TXT • CSV • XLSX • more</p>
+                </div>
+            </label>
+        </div>
+
+        <!-- Documents List -->
+        <div class="flex-1 overflow-y-auto px-6 pb-6" id="filesList">
+            <!-- Populated by JS -->
+        </div>
+
+        <!-- Footer -->
+        <div class="p-6 border-t border-zinc-800 text-xs text-zinc-500 flex items-center justify-between">
+            <span>Private • Secure</span>
+            <a href="{{ url_for('logout') }}" 
+               class="flex items-center gap-2 hover:text-red-400 transition">
+                <span>Logout</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- MAIN CHAT AREA -->
+    <div class="flex-1 flex flex-col">
+        <!-- Top Bar -->
+        <div class="h-16 bg-zinc-900 border-b border-zinc-800 px-8 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <div class="px-5 py-1.5 bg-zinc-800 rounded-3xl text-sm font-medium flex items-center gap-2">
+                    <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                    Online
+                </div>
+            </div>
+            <div class="text-sm text-zinc-400">Ask anything about your documents</div>
+            <div class="text-xs text-zinc-500">Powered by OpenAI + Hybrid RAG</div>
+        </div>
+
+        <!-- Messages Container -->
+        <div id="chatMessages" 
+             class="flex-1 overflow-y-auto chat-scroll p-10 space-y-10 bg-[radial-gradient(#27272a_1px,transparent_1px)] bg-[length:30px_30px]">
+            <!-- JS populated -->
+        </div>
+
+        <!-- Input Area -->
+        <div class="bg-zinc-900 border-t border-zinc-800 p-6">
+            <form id="chatForm" class="max-w-4xl mx-auto">
+                <div class="relative">
+                    <input id="questionInput" 
+                           type="text" 
+                           autocomplete="off"
+                           placeholder="Type your question... (e.g. What does the report say about Q3 revenue?)"
+                           class="w-full bg-zinc-800 border border-zinc-700 focus:border-blue-500 rounded-3xl py-5 px-8 text-lg outline-none transition shadow-inner">
+                    <button type="submit"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 bg-blue-600 hover:bg-blue-500 transition px-9 py-3 rounded-3xl font-semibold text-sm flex items-center gap-2">
+                        Send
+                        <span class="text-xl leading-none">↗</span>
+                    </button>
+                </div>
+            </form>
+            <p class="text-center text-[10px] text-zinc-500 mt-4 tracking-widest">STRICTLY GROUNDED IN YOUR DOCUMENTS • NO HALLUCINATIONS</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

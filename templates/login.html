@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center bg-zinc-950">
+    <div class="w-full max-w-md px-8">
+        <div class="text-center mb-10">
+            <div class="inline-flex items-center gap-3">
+                <div class="w-11 h-11 bg-gradient-to-br from-blue-500 to-violet-500 rounded-2xl flex items-center justify-center text-white text-3xl font-bold logo-font">R</div>
+                <h1 class="text-5xl font-semibold tracking-tighter logo-font text-white">RAG</h1>
+            </div>
+            <p class="text-zinc-400 mt-2 text-lg">Your private document intelligence platform</p>
+        </div>
+
+        <div class="bg-zinc-900 rounded-3xl shadow-2xl p-10">
+            <h2 class="text-2xl font-semibold text-center mb-8">Sign in</h2>
+            
+            <form method="POST" class="space-y-6">
+                <div>
+                    <input type="text" name="username" required 
+                           class="w-full bg-zinc-800 border border-zinc-700 focus:border-blue-500 rounded-2xl px-6 py-4 text-lg outline-none transition"
+                           placeholder="Username">
+                </div>
+                <div>
+                    <input type="password" name="password" required 
+                           class="w-full bg-zinc-800 border border-zinc-700 focus:border-blue-500 rounded-2xl px-6 py-4 text-lg outline-none transition"
+                           placeholder="Password">
+                </div>
+                <button type="submit"
+                        class="w-full bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 py-4 rounded-2xl font-semibold text-lg transition transform hover:scale-[1.02]">
+                    Sign In
+                </button>
+            </form>
+
+            <div class="text-center mt-8">
+                <p class="text-zinc-400">Don't have an account? 
+                    <a href="{{ url_for('register') }}" class="text-blue-400 hover:text-blue-300 font-medium">Create one free</a>
+                </p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, msg in messages %}
+                        <div class="mt-6 text-center text-sm {{ 'text-green-400' if category == 'success' else 'text-red-400' }}">
+                            {{ msg }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </div>
+    </div>
+</div>
+{% endblock %}

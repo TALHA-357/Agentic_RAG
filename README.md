@@ -4,6 +4,9 @@
 > A multi-tenant, production-ready Retrieval-Augmented Generation (RAG) platform built with Flask, OpenAI, FAISS, and BM25.
 
 ---
+<img width="882" height="817" alt="image" src="https://github.com/user-attachments/assets/aa85f55c-6d74-4260-9a82-f147349b34ad" />
+<img width="1852" height="914" alt="image" src="https://github.com/user-attachments/assets/45347e04-365f-4225-9eb8-4ffd741572e2" />
+
 
 ## ✨ Features
 
